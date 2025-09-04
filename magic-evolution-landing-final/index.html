@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contattaci — Magic Evolution</title>
+  <meta name="description" content="Tutti i link per contattarci: sito, Instagram, TikTok, WhatsApp." />
+  <meta property="og:title" content="Contattaci — Magic Evolution" />
+  <meta property="og:description" content="Tutti i link per contattarci in un'unica pagina." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://il-tuo-dominio.it/contattaci" />
+  <meta name="theme-color" content="#111827" />
+  <style>
+    :root {
+      --card-bg: rgba(0,0,0,0.7);
+      --text: #fefce8;
+      --muted: #facc15;
+      --btn: #facc15;
+      --btn-text: #111827;
+      --btn-hover: #fde047;
+      --ring: rgba(250,204,21,0.35);
+    }
+    * { box-sizing: border-box; margin:0; padding:0; }
+    html, body { height: 100%; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color: var(--text);
+      background: url('sfondo-luci-magic.png') no-repeat center center fixed;
+      background-size: cover;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(480px, 100%);
+      background: var(--card-bg);
+      backdrop-filter: blur(6px);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      border: 1px solid rgba(250,204,21,0.3);
+      animation: floatIn 600ms ease-out;
+    }
+    @keyframes floatIn { from { opacity: 0; transform: translateY(8px);} to { opacity:1; transform: translateY(0);} }
+
+    .brand {
+      display: flex; align-items: center; gap: 16px; margin-bottom: 8px;
+    }
+    .logo {
+      width: 64px; height: 64px; border-radius: 16px; overflow: hidden; display:grid; place-items:center; background:#facc15; color:#111827;
+    }
+    .brand h1 { font-size: clamp(20px, 2.4vw + 10px, 28px); margin: 0; }
+    .tagline { color: var(--muted); margin: 0 0 16px; }
+
+    .links { display: grid; gap: 12px; margin: 18px 0 10px; }
+    .btn {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; padding: 14px 16px; border-radius: 14px;
+      background: var(--btn); color: var(--btn-text); font-weight: 600;
+      box-shadow: 0 8px 20px rgba(250,204,21,0.25);
+      transition: transform .08s ease, box-shadow .2s ease, background .2s ease;
+      outline: none;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(250,204,21,0.3); background: var(--btn-hover); }
+    .btn:focus { box-shadow: 0 0 0 6px var(--ring); }
+
+    .foot { margin-top: 18px; color: var(--muted); font-size: 14px; text-align: center; }
+    .foot a { color: inherit; }
+    .pill { display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(250,204,21,.1); color:#facc15; font-size:12px; font-weight:600; letter-spacing:.2px; }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <header class="brand">
+      <div class="logo" aria-hidden="true">✨</div>
+      <div>
+        <h1>Contattaci — Magic Evolution</h1>
+        <p class="tagline">Siamo a un clic di distanza ✨</p>
+      </div>
+    </header>
+
+    <span class="pill">Link utili</span>
+
+    <section class="links" aria-label="Link di contatto">
+      <a class="btn" href="https://tuosito.it" target="_blank" rel="noopener">🌐 <span>Sito Web</span></a>
+      <a class="btn" href="https://www.instagram.com/magic_evolution_srl/" target="_blank" rel="noopener">📸 <span>Instagram</span></a>
+      <a class="btn" href="https://www.tiktok.com/@magic.evolution.s" target="_blank" rel="noopener">🎵 <span>TikTok</span></a>
+      <a class="btn" href="https://wa.me/393394626507" target="_blank" rel="noopener">💬 <span>WhatsApp</span></a>
+    </section>
+
+    <p class="foot">
+      Scansione QR ➜ apri questa pagina ➜ tocca il link che ti serve.<br/>
+      <small>© <span id="year"></span> Magic Evolution • Pagina link-in-bio</small>
+    </p>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
